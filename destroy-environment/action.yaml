@@ -37,12 +37,12 @@ runs:
           NAMESPACE+="-ft-"$FEAT_NAME
           echo "branch_short=ft-$FEAT_NAME" >> $GITHUB_OUTPUT
           echo "Deleting namespace $NAMESPACE for feature branch $BRANCH_LOWER"
-          kubectl delete namespace $NAMESPACE
+          kubectl delete namespace "$NAMESPACE" --ignore-not-found
         elif [[ "$BRANCH_TYPE" =~ ${{ env.REGEX_HOTFIX_BRANCH }} ]] ; then
           NAMESPACE+="-hot-"$FEAT_NAME
           echo "branch_short=hot-$FEAT_NAME" >> $GITHUB_OUTPUT
           echo "Deleting namespace $NAMESPACE for hotfix branch $BRANCH_LOWER"
-          kubectl delete namespace $NAMESPACE       
+          kubectl delete namespace "$NAMESPACE" --ignore-not-found
         else
           echo "Branch doesn't match, all fine!"
           echo "branch_short=" >> $GITHUB_OUTPUT
