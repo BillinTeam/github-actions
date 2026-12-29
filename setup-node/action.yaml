@@ -21,7 +21,7 @@ runs:
       - name: Use Node
         uses: actions/setup-node@v4
         with:
-          node-version: '20.x'
+          node-version: ${{ inputs.node-version }}
       - name: Cache node_modules
         uses: actions/cache@v4
         id: dependencies-cache
@@ -29,6 +29,7 @@ runs:
           path: |
             ~/.npm
             **/node_modules
-          key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
+          # Native modules must match the Node version that loads them
+          key: ${{ runner.os }}-node-${{ inputs.node-version }}-${{ hashFiles('**/package-lock.json') }}
           restore-keys: |
-            ${{ runner.os }}-node-
+            ${{ runner.os }}-node-${{ inputs.node-version }}-
