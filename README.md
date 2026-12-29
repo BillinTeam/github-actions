@@ -3,7 +3,7 @@
 Repositorio de **composite actions** reutilizables (`action.yaml`) para los workflows de GitHub de Billin. Cada carpeta del raíz es una action distinta; en los demás repos se referencian así:
 
 ```yaml
-- uses: BillinTeam/github-actions/<nombre-de-la-carpeta>@v2.30
+- uses: BillinTeam/github-actions/<nombre-de-la-carpeta>@v2.32
   with:
     # inputs de esa action
 ```
@@ -14,9 +14,9 @@ Todas las actions comparten **el mismo número de versión**. No hay tags por ca
 
 | Concepto | Detalle |
 |----------|---------|
-| Tag en remoto | `v2.29` (Helm **4.0.4**, **helmfile** **v1.8.3**, **sops** en `/usr/local/bin`, chartmuseum **v0.11.1**, **jkroepke/helm-secrets** 4.7.10) |
-| Próximo tag previsto | `v2.30` — `destroy-environment`: `kubectl delete namespace --ignore-not-found` |
-| Referencia en YAML | Siempre el prefijo `v` + semver menor de equipo: `@v2.26`, no `@2.25` ni `@main` en producción |
+| Tag en remoto | `v2.32` (Helm **4.0.4**, **helmfile** **v1.8.3**, **sops** en `/usr/local/bin`, chartmuseum **v0.11.1**, **jkroepke/helm-secrets** 4.7.10) |
+| Próximo tag previsto | `v2.33` |
+| Referencia en YAML | Siempre el prefijo `v` + semver menor de equipo: `@v2.32`, no `@2.32` ni `@main` en producción |
 | Helm CLI (deploy/push) | **4.0.4** dentro de `delivery-k8s` y `helm-push`; los repos consumidores deben alinear su `setup-helm` si lo ejecutan antes de llamar a la action |
 
 Al subir versión en un repo consumidor (p. ej. tortilla), conviene **alinear** todas las referencias a `BillinTeam/github-actions/*` del mismo tag salvo que haya una razón documentada para quedarse en uno antiguo.
@@ -69,18 +69,18 @@ Los consumidores deben usar el mismo tag `v2.N` en todas las referencias y la mi
    git log -1 --oneline
 
    # Tag ligero (mismo estilo que v2.23 y anteriores)
-   git tag v2.24
+   git tag v2.33
 
    # Opcional: tag anotado (mensaje visible con git show)
-   # git tag -a v2.24 -m "Helm 4: --verify=false on helm plugin install"
+   # git tag -a v2.33 -m "descripción corta del cambio"
 
    git push origin main
-   git push origin v2.24
+   git push origin v2.33
    ```
 
 4. **Comprobar en GitHub**  
-   - En **Releases / Tags** debe aparecer `v2.24`.  
-   - Probar en un workflow: `uses: BillinTeam/github-actions/delivery-k8s@v2.29`.
+   - En **Releases / Tags** debe aparecer `v2.33`.  
+   - Probar en un workflow: `uses: BillinTeam/github-actions/delivery-k8s@v2.32`.
 
 5. **Repos consumidores**  
    - PR que sustituya la referencia anterior por el nuevo tag `v2.N` donde corresponda.  
@@ -95,6 +95,14 @@ Los consumidores deben usar el mismo tag `v2.N` en todas las referencias y la mi
 ## Historial de versiones
 
 Cambios anotados en este README. Tags `v2.15`–`v2.17` existen en el remoto sin entrada aquí (ver `git log` entre tags si hace falta detalle).
+
+### TAG 2.32
+
+`feat-branch-name` y `destroy-environment`: recortar guiones finales del nombre de rama (máx. 30 caracteres) para que el namespace de Kubernetes no termine en `-`.
+
+### TAG 2.31
+
+`setup-node`: usar el `node-version` recibido (antes se ignoraba y siempre se instalaba `20.x`) e incluir esa versión en la clave de caché de `node_modules`.
 
 ### TAG 2.30
 
